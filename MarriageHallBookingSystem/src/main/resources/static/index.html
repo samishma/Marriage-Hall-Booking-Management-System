@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Marriage Hall Booking Management System</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-4 mb-5">
+
+    <h2 class="text-center mb-4">Marriage Hall Booking Management System</h2>
+
+    <!-- BOOKING FORM -->
+
+    <div class="card p-4 mb-4">
+
+        <h4 id="formTitle">Add Hall Booking</h4>
+
+        <div id="message" class="mb-2"></div>
+
+        <form id="bookingForm">
+
+            <div class="mb-3">
+                <label class="form-label">Customer Name</label>
+                <input type="text" id="customerName" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Hall Name</label>
+                <input type="text" id="hallName" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Event Date</label>
+                <input type="date" id="eventDate" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Hall Capacity</label>
+                <input type="number" id="hallCapacity" class="form-control" min="51" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Rent Amount</label>
+                <input type="number" id="rentAmount" class="form-control" min="0.01" step="0.01" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Booking Status</label>
+                <select id="bookingStatus" class="form-select" required>
+                    <option value="CONFIRMED">CONFIRMED</option>
+                    <option value="PENDING">PENDING</option>
+                    <option value="CANCELLED">CANCELLED</option>
+                </select>
+            </div>
+
+            <button type="submit" id="saveButton" class="btn btn-primary">
+                Save Booking
+            </button>
+
+            <button type="button" id="resetButton" class="btn btn-secondary" onclick="resetForm()">
+                Clear
+            </button>
+
+        </form>
+    </div>
+
+
+    <!-- REPORT FILTERS -->
+
+    <div class="card p-4 mb-4">
+
+        <h4>Booking Reports</h4>
+
+        <div class="row mt-3">
+
+            <div class="col-md-3 mb-3">
+                <label class="form-label">Start Date</label>
+                <input type="date" id="startDate" class="form-control">
+            </div>
+
+            <div class="col-md-3 mb-3">
+                <label class="form-label">End Date</label>
+                <input type="date" id="endDate" class="form-control">
+            </div>
+
+            <div class="col-md-3 mb-3 d-flex align-items-end">
+                <button class="btn btn-primary w-100" onclick="dateReport()">
+                    Date Range Report
+                </button>
+            </div>
+
+        </div>
+
+        <hr>
+
+        <div class="row">
+
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Minimum Capacity</label>
+                <input type="number" id="minCapacity" class="form-control" min="51">
+            </div>
+
+            <div class="col-md-2 mb-3 d-flex align-items-end">
+                <button class="btn btn-primary w-100" onclick="capacityReport()">
+                    Search
+                </button>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Booking Status</label>
+                <select id="reportStatus" class="form-select">
+                    <option value="">Select Status</option>
+                    <option value="CONFIRMED">CONFIRMED</option>
+                    <option value="PENDING">PENDING</option>
+                    <option value="CANCELLED">CANCELLED</option>
+                </select>
+            </div>
+
+            <div class="col-md-2 mb-3 d-flex align-items-end">
+                <button class="btn btn-primary w-100" onclick="statusReport()">
+                    Search
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- BOOKING TABLE -->
+
+    <div class="card p-4">
+
+        <h4>Hall Booking Records</h4>
+
+        <button class="btn btn-success mb-3" onclick="loadBookings()">
+            View All Bookings
+        </button>
+
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-striped">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>Booking ID</th>
+                        <th>Customer Name</th>
+                        <th>Hall Name</th>
+                        <th>Event Date</th>
+                        <th>Capacity</th>
+                        <th>Rent Amount</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="bookingTable"></tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+const API = "/api/bookings";
+
+let editingId = null;
+
+
+// CURRENT DATE VALIDATION
+
+function getTodayDate() {
+
+    const today = new Date();
+
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, '0');
+    const day = String(today.getDate()).padStart(2, '0');
+
+    return `${year}-${month}-${day}`;
+}
+
+document.getElementById("eventDate").min = getTodayDate();
+
+
+// MESSAGE DISPLAY
+
+function showMessage(message, type) {
+
+    document.getElementById("message").innerHTML =
+        `<div class="alert alert-${type}">${escapeHTML(message)}</div>`;
+
+}
+
+function escapeHTML(value) {
+
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[character]);
+
+}
+
+
+// RESPONSE ERROR HANDLING
+
+async function getResponse(response) {
+
+    const text = await response.text();
+
+    let data = {};
+
+    try {
+        data = text ? JSON.parse(text) : {};
+    } catch {
+        data = { message: text };
+    }
+
+    if (!response.ok) {
+        throw new Error(
+            data.message || data.detail || data.error ||
+            text || "Request failed. Please try again."
+        );
+    }
+
+    return data;
+
+}
+
+
+// DISPLAY BOOKINGS
+
+function displayBookings(data) {
+
+    const table = document.getElementById("bookingTable");
+
+    table.innerHTML = "";
+
+    if (!data || data.length === 0) {
+
+        table.innerHTML =
+            '<tr><td colspan="8" class="text-center">No bookings found</td></tr>';
+
+        return;
+    }
+
+    data.forEach(booking => {
+
+        const id = booking.bookingID ?? booking.bookingId;
+
+        const cancelled =
+            booking.bookingStatus.toUpperCase() === "CANCELLED";
+
+        const row = `
+            <tr>
+                <td>${escapeHTML(id)}</td>
+                <td>${escapeHTML(booking.customerName)}</td>
+                <td>${escapeHTML(booking.hallName)}</td>
+                <td>${escapeHTML(booking.eventDate)}</td>
+                <td>${escapeHTML(booking.hallCapacity)}</td>
+                <td>${escapeHTML(booking.rentAmount)}</td>
+                <td>${escapeHTML(booking.bookingStatus)}</td>
+
+                <td>
+                    <button class="btn btn-warning btn-sm"
+                        onclick="editBooking(${Number(id)})"
+                        ${cancelled ? "disabled" : ""}>
+                        Edit
+                    </button>
+
+                    <button class="btn btn-danger btn-sm"
+                        onclick="cancelBooking(${Number(id)})"
+                        ${cancelled ? "disabled" : ""}>
+                        Cancel
+                    </button>
+                </td>
+            </tr>
+        `;
+
+        table.innerHTML += row;
+
+    });
+
+}
+
+
+// GET ALL BOOKINGS
+
+async function loadBookings() {
+
+    try {
+
+        const response = await fetch(API);
+
+        const data = await getResponse(response);
+
+        displayBookings(data);
+
+    } catch (error) {
+
+        showMessage(error.message, "danger");
+
+    }
+
+}
+
+
+// ADD AND UPDATE BOOKING
+
+document.getElementById("bookingForm")
+.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const selectedDate =
+        document.getElementById("eventDate").value;
+
+    if (selectedDate <= getTodayDate()) {
+
+        showMessage(
+            "Event date must be after today. Please select a future date.",
+            "warning"
+        );
+
+        return;
+    }
+
+    const booking = {
+
+        customerName:
+            document.getElementById("customerName").value,
+
+        hallName:
+            document.getElementById("hallName").value,
+
+        eventDate: selectedDate,
+
+        hallCapacity:
+            Number(document.getElementById("hallCapacity").value),
+
+        rentAmount:
+            Number(document.getElementById("rentAmount").value),
+
+        bookingStatus:
+            document.getElementById("bookingStatus").value
+
+    };
+
+    try {
+
+        const url = editingId
+            ? `${API}/${editingId}`
+            : API;
+
+        const method = editingId ? "PUT" : "POST";
+
+        const response = await fetch(url, {
+
+            method: method,
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify(booking)
+
+        });
+
+        await getResponse(response);
+
+        showMessage(
+            editingId
+                ? "Booking updated successfully!"
+                : "Booking saved successfully!",
+            "success"
+        );
+
+        resetForm();
+
+        loadBookings();
+
+    } catch (error) {
+
+        showMessage(error.message, "danger");
+
+    }
+
+});
+
+
+// EDIT BOOKING
+
+async function editBooking(id) {
+
+    try {
+
+        const response = await fetch(`${API}/${id}`);
+
+        const booking = await getResponse(response);
+
+        editingId = id;
+
+        document.getElementById("customerName").value =
+            booking.customerName;
+
+        document.getElementById("hallName").value =
+            booking.hallName;
+
+        document.getElementById("eventDate").value =
+            booking.eventDate;
+
+        document.getElementById("hallCapacity").value =
+            booking.hallCapacity;
+
+        document.getElementById("rentAmount").value =
+            booking.rentAmount;
+
+        document.getElementById("bookingStatus").value =
+            booking.bookingStatus;
+
+        document.getElementById("formTitle").innerText =
+            "Edit Hall Booking";
+
+        document.getElementById("saveButton").innerText =
+            "Update Booking";
+
+        document.getElementById("eventDate").scrollIntoView({
+            behavior: "smooth"
+        });
+
+        showMessage("Editing booking ID: " + id, "info");
+
+    } catch (error) {
+
+        showMessage(error.message, "danger");
+
+    }
+
+}
+
+
+// CANCEL BOOKING
+
+async function cancelBooking(id) {
+
+    if (!confirm("Are you sure you want to cancel this booking?")) {
+        return;
+    }
+
+    try {
+
+        const response = await fetch(`${API}/${id}/cancel`, {
+            method: "PUT"
+        });
+
+        await getResponse(response);
+
+        showMessage("Booking cancelled successfully!", "success");
+
+        loadBookings();
+
+    } catch (error) {
+
+        showMessage(error.message, "danger");
+
+    }
+
+}
+
+
+// RESET FORM
+
+function resetForm() {
+
+    document.getElementById("bookingForm").reset();
+
+    editingId = null;
+
+    document.getElementById("formTitle").innerText =
+        "Add Hall Booking";
+
+    document.getElementById("saveButton").innerText =
+        "Save Booking";
+
+    document.getElementById("eventDate").min = getTodayDate();
+
+}
+
+
+// DATE RANGE REPORT
+
+async function dateReport() {
+
+    const start = document.getElementById("startDate").value;
+    const end = document.getElementById("endDate").value;
+
+    if (!start || !end) {
+        showMessage("Please select both start date and end date.", "warning");
+        return;
+    }
+
+    if (end < start) {
+        showMessage("End date cannot be before start date.", "warning");
+        return;
+    }
+
+    const params = new URLSearchParams({
+        start: start,
+        end: end
+    });
+
+    try {
+
+        const response = await fetch(
+            `${API}/report/date?${params.toString()}`
+        );
+
+        const data = await getResponse(response);
+
+        displayBookings(data);
+
+        showMessage("Date range report generated.", "success");
+
+    } catch (error) {
+
+        showMessage(error.message, "danger");
+
+    }
+
+}
+
+
+// MINIMUM CAPACITY REPORT
+
+async function capacityReport() {
+
+    const capacity =
+        document.getElementById("minCapacity").value;
+
+    if (!capacity || Number(capacity) <= 50) {
+
+        showMessage(
+            "Minimum capacity must be greater than 50.",
+            "warning"
+        );
+
+        return;
+    }
+
+    const params = new URLSearchParams({
+        minCapacity: capacity
+    });
+
+    try {
+
+        const response = await fetch(
+            `${API}/report/capacity?${params.toString()}`
+        );
+
+        const data = await getResponse(response);
+
+        displayBookings(data);
+
+        showMessage("Minimum capacity report generated.", "success");
+
+    } catch (error) {
+
+        showMessage(error.message, "danger");
+
+    }
+
+}
+
+
+// BOOKING STATUS REPORT
+
+async function statusReport() {
+
+    const status =
+        document.getElementById("reportStatus").value;
+
+    if (!status) {
+
+        showMessage("Please select a booking status.", "warning");
+
+        return;
+    }
+
+    const params = new URLSearchParams({
+        status: status
+    });
+
+    try {
+
+        const response = await fetch(
+            `${API}/report/status?${params.toString()}`
+        );
+
+        const data = await getResponse(response);
+
+        displayBookings(data);
+
+        showMessage("Booking status report generated.", "success");
+
+    } catch (error) {
+
+        showMessage(error.message, "danger");
+
+    }
+
+}
+
+
+// LOAD RECORDS WHEN PAGE OPENS
+
+loadBookings();
+
+</script>
+
+</body>
+</html>
