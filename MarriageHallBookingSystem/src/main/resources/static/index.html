@@ -1,171 +1,549 @@
+
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Marriage Hall Booking Management System</title>
+    <title>Marriage Hall Management System</title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #f4f0ff, #eeeaff);
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #7654d9, #4933a5);
+            color: white;
+            padding: 65px 20px;
+            border-radius: 22px;
+            text-align: center;
+            margin-top: 30px;
+            box-shadow: 0 8px 25px rgba(70, 45, 150, 0.2);
+        }
+
+        .hero h1 {
+            font-size: 38px;
+            font-weight: bold;
+        }
+
+        .hero p {
+            font-size: 17px;
+            margin-top: 15px;
+        }
+
+        .menu-card {
+            background: white;
+            border: none;
+            border-radius: 20px;
+            padding: 40px 25px;
+            text-align: center;
+            height: 100%;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+            transition: 0.3s;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 10px 28px rgba(80,50,150,0.16);
+        }
+
+        .menu-icon {
+            font-size: 45px;
+            margin-bottom: 20px;
+        }
+
+        .menu-card h3 {
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .menu-card p {
+            color: #777;
+            min-height: 45px;
+        }
+
+        .main-btn {
+            background: #4933a5;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 9px;
+        }
+
+        .main-btn:hover {
+            background: #34227e;
+            color: white;
+        }
+
+        .page-card {
+            background: white;
+            border: none;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+        }
+
+        .page-heading {
+            color: #4933a5;
+            font-weight: bold;
+        }
+
+        .form-label {
+            font-weight: 600;
+        }
+
+        .form-control, .form-select {
+            padding: 10px;
+        }
+
+        .table thead {
+            background: #4933a5;
+            color: white;
+        }
+
+        .table thead th {
+            background: #4933a5;
+            color: white;
+            white-space: nowrap;
+        }
+
+        .back-btn {
+            background: #6c757d;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 9px 18px;
+        }
+
+        .back-btn:hover {
+            background: #555e66;
+            color: white;
+        }
+
+        .hidden-page {
+            display: none;
+        }
+
+        @media(max-width: 576px) {
+            .hero h1 {
+                font-size: 27px;
+            }
+
+            .hero {
+                padding: 45px 15px;
+            }
+        }
+    </style>
 </head>
 
-<body class="bg-light">
+<body>
 
-<div class="container mt-4 mb-5">
+<div class="container pb-5">
 
-    <h2 class="text-center mb-4">Marriage Hall Booking Management System</h2>
+    <!-- HOME PAGE -->
 
-    <!-- BOOKING FORM -->
+    <section id="homePage">
 
-    <div class="card p-4 mb-4">
+        <div class="hero">
+            <h1>Marriage Hall Management System</h1>
+            <p>Efficiently manage marriage hall bookings, customers and booking records.</p>
+        </div>
 
-        <h4 id="formTitle">Add Hall Booking</h4>
+        <div class="row mt-5 g-4">
 
-        <div id="message" class="mb-2"></div>
+            <div class="col-md-6">
+                <div class="menu-card">
 
-        <form id="bookingForm">
+                    <div class="menu-icon">📅</div>
 
-            <div class="mb-3">
-                <label class="form-label">Customer Name</label>
-                <input type="text" id="customerName" class="form-control" required>
+                    <h3>Booking Management</h3>
+
+                    <p>
+                        Add new bookings, view booking records,
+                        update booking details and manage bookings.
+                    </p>
+
+                    <button class="btn main-btn mt-2"
+                        onclick="openBookingPage()">
+                        Manage Bookings
+                    </button>
+
+                </div>
             </div>
 
-            <div class="mb-3">
-                <label class="form-label">Hall Name</label>
-                <input type="text" id="hallName" class="form-control" required>
+            <div class="col-md-6">
+                <div class="menu-card">
+
+                    <div class="menu-icon">📊</div>
+
+                    <h3>Booking Reports</h3>
+
+                    <p>
+                        Generate reports by event date,
+                        hall capacity and booking status.
+                    </p>
+
+                    <button class="btn main-btn mt-2"
+                        onclick="openReportsPage()">
+                        View Reports
+                    </button>
+
+                </div>
             </div>
 
-            <div class="mb-3">
-                <label class="form-label">Event Date</label>
-                <input type="date" id="eventDate" class="form-control" required>
-            </div>
+        </div>
 
-            <div class="mb-3">
-                <label class="form-label">Hall Capacity</label>
-                <input type="number" id="hallCapacity" class="form-control" min="51" required>
-            </div>
+    </section>
 
-            <div class="mb-3">
-                <label class="form-label">Rent Amount</label>
-                <input type="number" id="rentAmount" class="form-control" min="0.01" step="0.01" required>
-            </div>
 
-            <div class="mb-3">
-                <label class="form-label">Booking Status</label>
-                <select id="bookingStatus" class="form-select" required>
-                    <option value="CONFIRMED">CONFIRMED</option>
-                    <option value="PENDING">PENDING</option>
-                    <option value="CANCELLED">CANCELLED</option>
-                </select>
-            </div>
+    <!-- ADD HALL BOOKING PAGE -->
 
-            <button type="submit" id="saveButton" class="btn btn-primary">
-                Save Booking
+    <section id="bookingPage" class="hidden-page">
+
+        <div class="d-flex justify-content-between align-items-center mt-4 mb-3 flex-wrap gap-2">
+
+            <h3 class="page-heading">Add Hall Booking</h3>
+
+            <button class="back-btn" onclick="goHome()">
+                ← Back to Home
             </button>
 
-            <button type="button" id="resetButton" class="btn btn-secondary" onclick="resetForm()">
-                Clear
+        </div>
+
+        <div class="page-card">
+
+            <h4 id="formTitle" class="mb-4">Booking Details</h4>
+
+            <div id="bookingMessage"></div>
+
+            <form id="bookingForm">
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">Customer Name</label>
+
+                        <input type="text"
+                            id="customerName"
+                            class="form-control"
+                            placeholder="Enter customer name"
+                            pattern="[A-Za-z ]+"
+                            oninput="this.value=this.value.replace(/[^A-Za-z ]/g,'')"
+                            required>
+
+                        <small class="text-muted">
+                            Only letters and spaces are allowed.
+                        </small>
+
+                    </div>
+
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">Hall Name</label>
+
+                        <select id="hallName" class="form-select" required>
+
+                            <option value="">Select Marriage Hall</option>
+
+                            <option value="Royal Palace">Royal Palace</option>
+
+                            <option value="Grand Palace">Grand Palace</option>
+
+                            <option value="City Convention Hall">City Convention Hall</option>
+
+                            <option value="Royal Garden Hall">Royal Garden Hall</option>
+                             <option value="Zara Convention Hall">Zara Convention Hall</option>
+
+                             <option value="T M Pai">T M Pai</option>
+
+                              <option value="Ocean Pearls">Ocean Pearls</option>
+
+                              <option value="Indiana Hall">Indiana Hall</option>
+
+                              <option value="Shadhi Mahal">Shadhi Mahal</option>
+
+                               <option value="Milagris Hall">Milagris Hall</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">Event Date</label>
+
+                        <input type="date"
+                            id="eventDate"
+                            class="form-control"
+                            required>
+
+                    </div>
+
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">Hall Capacity</label>
+
+                        <input type="number"
+                            id="hallCapacity"
+                            class="form-control"
+                            placeholder="Enter hall capacity"
+                            min="51"
+                            step="1"
+                            required>
+
+                        <small class="text-muted">
+                            Capacity must be greater than 50.
+                        </small>
+
+                    </div>
+
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">Rent Amount</label>
+
+                        <input type="number"
+                            id="rentAmount"
+                            class="form-control"
+                            placeholder="Enter rent amount"
+                            min="0.01"
+                            step="0.01"
+                            required>
+
+                    </div>
+
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">Booking Status</label>
+
+                        <select id="bookingStatus"
+                            class="form-select"
+                            required>
+
+                            <option value="CONFIRMED">CONFIRMED</option>
+
+                            <option value="PENDING">PENDING</option>
+
+                            <option value="CANCELLED">CANCELLED</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <button type="submit"
+                    id="saveButton"
+                    class="btn main-btn">
+
+                    Save Booking
+
+                </button>
+
+                <button type="button"
+                    class="btn btn-secondary ms-2"
+                    onclick="resetForm()">
+
+                    Clear Form
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- BOOKING REPORTS PAGE -->
+
+    <section id="reportsPage" class="hidden-page">
+
+        <div class="d-flex justify-content-between align-items-center mt-4 mb-3 flex-wrap gap-2">
+
+            <h3 class="page-heading">Booking Reports</h3>
+
+            <button class="back-btn" onclick="goHome()">
+                ← Back to Home
             </button>
 
-        </form>
-    </div>
+        </div>
 
 
-    <!-- REPORT FILTERS -->
+        <div id="reportMessage"></div>
 
-    <div class="card p-4 mb-4">
 
-        <h4>Booking Reports</h4>
+        <!-- DATE REPORT -->
 
-        <div class="row mt-3">
+        <div class="page-card mb-4">
 
-            <div class="col-md-3 mb-3">
-                <label class="form-label">Start Date</label>
-                <input type="date" id="startDate" class="form-control">
-            </div>
+            <h5 class="mb-3">Date Range Report</h5>
 
-            <div class="col-md-3 mb-3">
-                <label class="form-label">End Date</label>
-                <input type="date" id="endDate" class="form-control">
-            </div>
+            <div class="row">
 
-            <div class="col-md-3 mb-3 d-flex align-items-end">
-                <button class="btn btn-primary w-100" onclick="dateReport()">
-                    Date Range Report
-                </button>
+                <div class="col-md-4 mb-3">
+
+                    <label class="form-label">Start Date</label>
+
+                    <input type="date"
+                        id="startDate"
+                        class="form-control">
+
+                </div>
+
+                <div class="col-md-4 mb-3">
+
+                    <label class="form-label">End Date</label>
+
+                    <input type="date"
+                        id="endDate"
+                        class="form-control">
+
+                </div>
+
+                <div class="col-md-4 mb-3 d-flex align-items-end">
+
+                    <button class="btn main-btn w-100"
+                        onclick="dateReport()">
+
+                        Search by Date
+
+                    </button>
+
+                </div>
+
             </div>
 
         </div>
 
-        <hr>
 
-        <div class="row">
+        <!-- CAPACITY AND STATUS REPORT -->
 
-            <div class="col-md-4 mb-3">
-                <label class="form-label">Minimum Capacity</label>
-                <input type="number" id="minCapacity" class="form-control" min="51">
-            </div>
+        <div class="page-card mb-4">
 
-            <div class="col-md-2 mb-3 d-flex align-items-end">
-                <button class="btn btn-primary w-100" onclick="capacityReport()">
-                    Search
-                </button>
-            </div>
+            <h5 class="mb-3">Filter Booking Records</h5>
 
-            <div class="col-md-4 mb-3">
-                <label class="form-label">Booking Status</label>
-                <select id="reportStatus" class="form-select">
-                    <option value="">Select Status</option>
-                    <option value="CONFIRMED">CONFIRMED</option>
-                    <option value="PENDING">PENDING</option>
-                    <option value="CANCELLED">CANCELLED</option>
-                </select>
-            </div>
+            <div class="row">
 
-            <div class="col-md-2 mb-3 d-flex align-items-end">
-                <button class="btn btn-primary w-100" onclick="statusReport()">
-                    Search
-                </button>
+                <div class="col-md-4 mb-3">
+
+                    <label class="form-label">Minimum Capacity</label>
+
+                    <input type="number"
+                        id="minCapacity"
+                        class="form-control"
+                        min="51"
+                        placeholder="Enter minimum capacity">
+
+                </div>
+
+                <div class="col-md-2 mb-3 d-flex align-items-end">
+
+                    <button class="btn main-btn w-100"
+                        onclick="capacityReport()">
+
+                        Search
+
+                    </button>
+
+                </div>
+
+
+                <div class="col-md-4 mb-3">
+
+                    <label class="form-label">Booking Status</label>
+
+                    <select id="reportStatus" class="form-select">
+
+                        <option value="">Select Status</option>
+
+                        <option value="CONFIRMED">CONFIRMED</option>
+
+                        <option value="PENDING">PENDING</option>
+
+                        <option value="CANCELLED">CANCELLED</option>
+
+                    </select>
+
+                </div>
+
+                <div class="col-md-2 mb-3 d-flex align-items-end">
+
+                    <button class="btn main-btn w-100"
+                        onclick="statusReport()">
+
+                        Search
+
+                    </button>
+
+                </div>
+
             </div>
 
         </div>
 
-    </div>
 
+        <!-- BOOKING TABLE -->
 
-    <!-- BOOKING TABLE -->
+        <div class="page-card">
 
-    <div class="card p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
 
-        <h4>Hall Booking Records</h4>
+                <h5>Hall Booking Records</h5>
 
-        <button class="btn btn-success mb-3" onclick="loadBookings()">
-            View All Bookings
-        </button>
+                <button class="btn btn-success"
+                    onclick="loadBookings()">
 
-        <div class="table-responsive">
+                    View All Bookings
 
-            <table class="table table-bordered table-striped">
+                </button>
 
-                <thead class="table-dark">
-                    <tr>
-                        <th>Booking ID</th>
-                        <th>Customer Name</th>
-                        <th>Hall Name</th>
-                        <th>Event Date</th>
-                        <th>Capacity</th>
-                        <th>Rent Amount</th>
-                        <th>Status</th>
-                        <th>Actions</th>
-                    </tr>
-                </thead>
+            </div>
 
-                <tbody id="bookingTable"></tbody>
+            <div class="table-responsive">
 
-            </table>
+                <table class="table table-bordered table-striped align-middle">
+
+                    <thead>
+                        <tr>
+                            <th>Booking ID</th>
+                            <th>Customer Name</th>
+                            <th>Hall Name</th>
+                            <th>Event Date</th>
+                            <th>Capacity</th>
+                            <th>Rent Amount</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="bookingTable">
+
+                        <tr>
+                            <td colspan="8" class="text-center">
+                                Click View All Bookings to display records.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
 
         </div>
 
-    </div>
+    </section>
 
 </div>
 
@@ -177,6 +555,50 @@ const API = "/api/bookings";
 let editingId = null;
 
 
+// PAGE NAVIGATION
+
+function showPage(pageId) {
+
+    document.getElementById("homePage").style.display = "none";
+
+    document.getElementById("bookingPage").style.display = "none";
+
+    document.getElementById("reportsPage").style.display = "none";
+
+    document.getElementById(pageId).style.display = "block";
+
+    window.scrollTo(0, 0);
+
+}
+
+
+function goHome() {
+
+    showPage("homePage");
+
+    resetForm();
+
+}
+
+
+function openBookingPage() {
+
+    resetForm();
+
+    showPage("bookingPage");
+
+}
+
+
+function openReportsPage() {
+
+    showPage("reportsPage");
+
+    loadBookings();
+
+}
+
+
 // CURRENT DATE VALIDATION
 
 function getTodayDate() {
@@ -184,32 +606,40 @@ function getTodayDate() {
     const today = new Date();
 
     const year = today.getFullYear();
-    const month = String(today.getMonth() + 1).padStart(2, '0');
-    const day = String(today.getDate()).padStart(2, '0');
+
+    const month = String(today.getMonth() + 1).padStart(2, "0");
+
+    const day = String(today.getDate()).padStart(2, "0");
 
     return `${year}-${month}-${day}`;
+
 }
+
 
 document.getElementById("eventDate").min = getTodayDate();
 
 
 // MESSAGE DISPLAY
 
-function showMessage(message, type) {
+function showMessage(message, type, target = "bookingMessage") {
 
-    document.getElementById("message").innerHTML =
+    document.getElementById(target).innerHTML =
+
         `<div class="alert alert-${type}">${escapeHTML(message)}</div>`;
 
 }
 
+
 function escapeHTML(value) {
 
     return String(value ?? "").replace(/[&<>"']/g, character => ({
+
         "&": "&amp;",
         "<": "&lt;",
         ">": "&gt;",
         '"': "&quot;",
         "'": "&#39;"
+
     })[character]);
 
 }
@@ -224,16 +654,25 @@ async function getResponse(response) {
     let data = {};
 
     try {
+
         data = text ? JSON.parse(text) : {};
+
     } catch {
+
         data = { message: text };
+
     }
 
     if (!response.ok) {
+
         throw new Error(
+
             data.message || data.detail || data.error ||
+
             text || "Request failed. Please try again."
+
         );
+
     }
 
     return data;
@@ -249,48 +688,65 @@ function displayBookings(data) {
 
     table.innerHTML = "";
 
-    if (!data || data.length === 0) {
+    if (!Array.isArray(data) || data.length === 0) {
 
         table.innerHTML =
+
             '<tr><td colspan="8" class="text-center">No bookings found</td></tr>';
 
         return;
+
     }
 
     data.forEach(booking => {
 
         const id = booking.bookingID ?? booking.bookingId;
 
-        const cancelled =
-            booking.bookingStatus.toUpperCase() === "CANCELLED";
+        const status = booking.bookingStatus || "";
 
-        const row = `
-            <tr>
-                <td>${escapeHTML(id)}</td>
-                <td>${escapeHTML(booking.customerName)}</td>
-                <td>${escapeHTML(booking.hallName)}</td>
-                <td>${escapeHTML(booking.eventDate)}</td>
-                <td>${escapeHTML(booking.hallCapacity)}</td>
-                <td>${escapeHTML(booking.rentAmount)}</td>
-                <td>${escapeHTML(booking.bookingStatus)}</td>
+        const cancelled = status.toUpperCase() === "CANCELLED";
 
-                <td>
-                    <button class="btn btn-warning btn-sm"
-                        onclick="editBooking(${Number(id)})"
-                        ${cancelled ? "disabled" : ""}>
-                        Edit
-                    </button>
+        const row = document.createElement("tr");
 
-                    <button class="btn btn-danger btn-sm"
-                        onclick="cancelBooking(${Number(id)})"
-                        ${cancelled ? "disabled" : ""}>
-                        Cancel
-                    </button>
-                </td>
-            </tr>
+        row.innerHTML = `
+
+            <td>${escapeHTML(id)}</td>
+
+            <td>${escapeHTML(booking.customerName)}</td>
+
+            <td>${escapeHTML(booking.hallName)}</td>
+
+            <td>${escapeHTML(booking.eventDate)}</td>
+
+            <td>${escapeHTML(booking.hallCapacity)}</td>
+
+            <td>${escapeHTML(booking.rentAmount)}</td>
+
+            <td>${escapeHTML(status)}</td>
+
+            <td>
+
+                <button class="btn btn-warning btn-sm mb-1"
+                    onclick="editBooking(${Number(id)})"
+                    ${cancelled ? "disabled" : ""}>
+
+                    Edit
+
+                </button>
+
+                <button class="btn btn-danger btn-sm mb-1"
+                    onclick="cancelBooking(${Number(id)})"
+                    ${cancelled ? "disabled" : ""}>
+
+                    Cancel
+
+                </button>
+
+            </td>
+
         `;
 
-        table.innerHTML += row;
+        table.appendChild(row);
 
     });
 
@@ -311,7 +767,7 @@ async function loadBookings() {
 
     } catch (error) {
 
-        showMessage(error.message, "danger");
+        showMessage(error.message, "danger", "reportMessage");
 
     }
 
@@ -321,14 +777,24 @@ async function loadBookings() {
 // ADD AND UPDATE BOOKING
 
 document.getElementById("bookingForm")
+
 .addEventListener("submit", async function(event) {
 
     event.preventDefault();
 
-    const selectedDate =
-        document.getElementById("eventDate").value;
+    const customerName = document.getElementById("customerName").value.trim();
 
-    if (selectedDate <= getTodayDate()) {
+    const selectedDate = document.getElementById("eventDate").value;
+
+    if (!/^[A-Za-z ]+$/.test(customerName)) {
+
+        showMessage("Customer name must contain only letters and spaces.", "warning");
+
+        return;
+
+    }
+
+    if (!selectedDate || selectedDate <= getTodayDate()) {
 
         showMessage(
             "Event date must be after today. Please select a future date.",
@@ -336,33 +802,55 @@ document.getElementById("bookingForm")
         );
 
         return;
+
     }
 
     const booking = {
 
-        customerName:
-            document.getElementById("customerName").value,
+        customerName: customerName,
 
-        hallName:
-            document.getElementById("hallName").value,
+        hallName: document.getElementById("hallName").value,
 
         eventDate: selectedDate,
 
-        hallCapacity:
-            Number(document.getElementById("hallCapacity").value),
+        hallCapacity: Number(document.getElementById("hallCapacity").value),
 
-        rentAmount:
-            Number(document.getElementById("rentAmount").value),
+        rentAmount: Number(document.getElementById("rentAmount").value),
 
-        bookingStatus:
-            document.getElementById("bookingStatus").value
+        bookingStatus: document.getElementById("bookingStatus").value
 
     };
+
+    if (!booking.hallName) {
+
+        showMessage("Please select a marriage hall.", "warning");
+
+        return;
+
+    }
+
+    if (!Number.isInteger(booking.hallCapacity) || booking.hallCapacity <= 50) {
+
+        showMessage("Hall capacity must be an integer greater than 50.", "warning");
+
+        return;
+
+    }
+
+    if (!Number.isFinite(booking.rentAmount) || booking.rentAmount <= 0) {
+
+        showMessage("Rent amount must be greater than zero.", "warning");
+
+        return;
+
+    }
 
     try {
 
         const url = editingId
+
             ? `${API}/${editingId}`
+
             : API;
 
         const method = editingId ? "PUT" : "POST";
@@ -372,7 +860,9 @@ document.getElementById("bookingForm")
             method: method,
 
             headers: {
+
                 "Content-Type": "application/json"
+
             },
 
             body: JSON.stringify(booking)
@@ -382,15 +872,18 @@ document.getElementById("bookingForm")
         await getResponse(response);
 
         showMessage(
+
             editingId
+
                 ? "Booking updated successfully!"
+
                 : "Booking saved successfully!",
+
             "success"
+
         );
 
         resetForm();
-
-        loadBookings();
 
     } catch (error) {
 
@@ -416,8 +909,25 @@ async function editBooking(id) {
         document.getElementById("customerName").value =
             booking.customerName;
 
-        document.getElementById("hallName").value =
-            booking.hallName;
+        const hallSelect = document.getElementById("hallName");
+
+        const hallExists = Array.from(hallSelect.options).some(
+            option => option.value === booking.hallName
+        );
+
+        if (!hallExists) {
+
+            const option = document.createElement("option");
+
+            option.value = booking.hallName;
+
+            option.textContent = booking.hallName;
+
+            hallSelect.appendChild(option);
+
+        }
+
+        hallSelect.value = booking.hallName;
 
         document.getElementById("eventDate").value =
             booking.eventDate;
@@ -437,15 +947,13 @@ async function editBooking(id) {
         document.getElementById("saveButton").innerText =
             "Update Booking";
 
-        document.getElementById("eventDate").scrollIntoView({
-            behavior: "smooth"
-        });
+        showPage("bookingPage");
 
         showMessage("Editing booking ID: " + id, "info");
 
     } catch (error) {
 
-        showMessage(error.message, "danger");
+        showMessage(error.message, "danger", "reportMessage");
 
     }
 
@@ -457,24 +965,28 @@ async function editBooking(id) {
 async function cancelBooking(id) {
 
     if (!confirm("Are you sure you want to cancel this booking?")) {
+
         return;
+
     }
 
     try {
 
         const response = await fetch(`${API}/${id}/cancel`, {
+
             method: "PUT"
+
         });
 
         await getResponse(response);
 
-        showMessage("Booking cancelled successfully!", "success");
+        showMessage("Booking cancelled successfully!", "success", "reportMessage");
 
         loadBookings();
 
     } catch (error) {
 
-        showMessage(error.message, "danger");
+        showMessage(error.message, "danger", "reportMessage");
 
     }
 
@@ -490,7 +1002,7 @@ function resetForm() {
     editingId = null;
 
     document.getElementById("formTitle").innerText =
-        "Add Hall Booking";
+        "Booking Details";
 
     document.getElementById("saveButton").innerText =
         "Save Booking";
@@ -505,38 +1017,50 @@ function resetForm() {
 async function dateReport() {
 
     const start = document.getElementById("startDate").value;
+
     const end = document.getElementById("endDate").value;
 
     if (!start || !end) {
-        showMessage("Please select both start date and end date.", "warning");
+
+        showMessage("Please select both start date and end date.", "warning", "reportMessage");
+
         return;
+
     }
 
     if (end < start) {
-        showMessage("End date cannot be before start date.", "warning");
+
+        showMessage("End date cannot be before start date.", "warning", "reportMessage");
+
         return;
+
     }
 
     const params = new URLSearchParams({
+
         start: start,
+
         end: end
+
     });
 
     try {
 
         const response = await fetch(
+
             `${API}/report/date?${params.toString()}`
+
         );
 
         const data = await getResponse(response);
 
         displayBookings(data);
 
-        showMessage("Date range report generated.", "success");
+        showMessage("Date range report generated.", "success", "reportMessage");
 
     } catch (error) {
 
-        showMessage(error.message, "danger");
+        showMessage(error.message, "danger", "reportMessage");
 
     }
 
@@ -547,38 +1071,43 @@ async function dateReport() {
 
 async function capacityReport() {
 
-    const capacity =
-        document.getElementById("minCapacity").value;
+    const capacity = document.getElementById("minCapacity").value;
 
     if (!capacity || Number(capacity) <= 50) {
 
         showMessage(
             "Minimum capacity must be greater than 50.",
-            "warning"
+            "warning",
+            "reportMessage"
         );
 
         return;
+
     }
 
     const params = new URLSearchParams({
+
         minCapacity: capacity
+
     });
 
     try {
 
         const response = await fetch(
+
             `${API}/report/capacity?${params.toString()}`
+
         );
 
         const data = await getResponse(response);
 
         displayBookings(data);
 
-        showMessage("Minimum capacity report generated.", "success");
+        showMessage("Minimum capacity report generated.", "success", "reportMessage");
 
     } catch (error) {
 
-        showMessage(error.message, "danger");
+        showMessage(error.message, "danger", "reportMessage");
 
     }
 
@@ -589,44 +1118,43 @@ async function capacityReport() {
 
 async function statusReport() {
 
-    const status =
-        document.getElementById("reportStatus").value;
+    const status = document.getElementById("reportStatus").value;
 
     if (!status) {
 
-        showMessage("Please select a booking status.", "warning");
+        showMessage("Please select a booking status.", "warning", "reportMessage");
 
         return;
+
     }
 
     const params = new URLSearchParams({
+
         status: status
+
     });
 
     try {
 
         const response = await fetch(
+
             `${API}/report/status?${params.toString()}`
+
         );
 
         const data = await getResponse(response);
 
         displayBookings(data);
 
-        showMessage("Booking status report generated.", "success");
+        showMessage("Booking status report generated.", "success", "reportMessage");
 
     } catch (error) {
 
-        showMessage(error.message, "danger");
+        showMessage(error.message, "danger", "reportMessage");
 
     }
 
 }
-
-
-// LOAD RECORDS WHEN PAGE OPENS
-
-loadBookings();
 
 </script>
 
