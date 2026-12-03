@@ -190,8 +190,7 @@ Base URL:
 <img width="1897" height="1095" alt="Screenshot 2026-12-03 234430" src="https://github.com/user-attachments/assets/5da556fd-d559-4a2e-8bed-b58cdaea1cf5" />
 
 
-## 11. Author Details
+### Deleting Records
+<img width="1897" height="1090" alt="Screenshot 2026-12-03 235312" src="https://github.com/user-attachments/assets/73db7282-2d8a-4197-a612-8e702824bc88" />
 
-**Name:** [Enter Your Full Name]  
-**USN / Roll Number:** [Enter Your USN / Roll Number]
 
