@@ -12,19 +12,15 @@ import com.example.demo.entity.MarriageHallBooking;
 
 public interface MarriageHallRepository extends JpaRepository<MarriageHallBooking, Integer> {
 
-    // Find bookings between two dates
     List<MarriageHallBooking> findByEventDateBetween(
             LocalDate start, LocalDate end);
 
-    // Find halls with capacity greater than or equal to given capacity
     List<MarriageHallBooking> findByHallCapacityGreaterThanEqual(
             Integer capacity);
 
-    // Find bookings by status, ignoring uppercase and lowercase
     List<MarriageHallBooking> findByBookingStatusIgnoreCase(
             String status);
 
-    // Check whether the hall is already booked on the selected date
     @Query("SELECT COUNT(b) FROM MarriageHallBooking b " +
            "WHERE LOWER(b.hallName) = LOWER(:hallName) " +
            "AND b.eventDate = :eventDate " +

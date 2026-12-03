@@ -7,8 +7,15 @@ import java.util.List;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
-
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
 import com.example.demo.dto.HallBookingDTO;
 import com.example.demo.service.MarriageHallService;
 
@@ -18,30 +25,31 @@ import jakarta.validation.Valid;
 @RequestMapping("/api/bookings")
 public class MarriageHallController {
 
-    private final MarriageHallService service;
+    private final MarriageHallService marriageHallService;
 
-    public MarriageHallController(MarriageHallService service) {
-        this.service = service;
+    public MarriageHallController(MarriageHallService marriageHallService) {
+        this.marriageHallService = marriageHallService;
     }
 
     @PostMapping
     public ResponseEntity<HallBookingDTO> addBooking(
             @Valid @RequestBody HallBookingDTO dto) {
 
-        return new ResponseEntity<>(
-                service.addBooking(dto), HttpStatus.CREATED);
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(marriageHallService.addBooking(dto));
     }
 
     @GetMapping
     public ResponseEntity<List<HallBookingDTO>> getAllBookings() {
-        return ResponseEntity.ok(service.getAllBookings());
+
+        return ResponseEntity.ok(marriageHallService.getAllBookings());
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<HallBookingDTO> getBookingById(
             @PathVariable Integer id) {
 
-        return ResponseEntity.ok(service.getBookingById(id));
+        return ResponseEntity.ok(marriageHallService.getBookingById(id));
     }
 
     @PutMapping("/{id}")
@@ -49,29 +57,28 @@ public class MarriageHallController {
             @PathVariable Integer id,
             @Valid @RequestBody HallBookingDTO dto) {
 
-        return ResponseEntity.ok(service.updateBooking(id, dto));
+        return ResponseEntity.ok(
+                marriageHallService.updateBooking(id, dto));
     }
 
-    @PutMapping("/{id}/cancel")
-    public ResponseEntity<String> cancelBooking(
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteBooking(
             @PathVariable Integer id) {
 
-        service.cancelBooking(id);
-        return ResponseEntity.ok("Booking cancelled successfully");
+        marriageHallService.deleteBooking(id);
+
+        return ResponseEntity.noContent().build();
     }
 
     @GetMapping("/report/date")
     public ResponseEntity<List<HallBookingDTO>> getBookingsBetweenDates(
             @RequestParam
-            @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
-            LocalDate start,
-
+            @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate start,
             @RequestParam
-            @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
-            LocalDate end) {
+            @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate end) {
 
         return ResponseEntity.ok(
-                service.getBookingsBetweenDates(start, end));
+                marriageHallService.getBookingsBetweenDates(start, end));
     }
 
     @GetMapping("/report/capacity")
@@ -79,7 +86,7 @@ public class MarriageHallController {
             @RequestParam Integer minCapacity) {
 
         return ResponseEntity.ok(
-                service.getBookingsByCapacity(minCapacity));
+                marriageHallService.getBookingsByCapacity(minCapacity));
     }
 
     @GetMapping("/report/status")
@@ -87,6 +94,6 @@ public class MarriageHallController {
             @RequestParam String status) {
 
         return ResponseEntity.ok(
-                service.getBookingsByStatus(status));
+                marriageHallService.getBookingsByStatus(status));
     }
 }

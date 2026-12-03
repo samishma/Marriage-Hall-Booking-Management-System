@@ -1,54 +1,69 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-    <title>Marriage Hall Management System</title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Marriage Hall Management System</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <style>
+        :root {
+            --maroon: #5A1723;
+            --maroon-dark: #42101A;
+            --maroon-light: #762B38;
+            --cream: #F5F0E2;
+            --gold: #D8B77A;
+            --ivory: #FFFDF7;
+            --text: #302522;
+        }
+
         body {
-            background: linear-gradient(135deg, #f4f0ff, #eeeaff);
+            background: linear-gradient(135deg, #F5F0E2, #EEE7D7);
             min-height: 100vh;
             font-family: Arial, sans-serif;
+            color: var(--text);
         }
 
         .hero {
-            background: linear-gradient(120deg, #7654d9, #4933a5);
-            color: white;
+            background: linear-gradient(120deg, #4B111D, #762B38);
+            color: var(--gold);
             padding: 65px 20px;
             border-radius: 22px;
             text-align: center;
             margin-top: 30px;
-            box-shadow: 0 8px 25px rgba(70, 45, 150, 0.2);
+            box-shadow: 0 8px 25px rgba(70, 20, 30, 0.20);
         }
 
         .hero h1 {
             font-size: 38px;
             font-weight: bold;
+            color: var(--gold);
         }
 
         .hero p {
             font-size: 17px;
             margin-top: 15px;
+            color: var(--ivory);
         }
 
         .menu-card {
-            background: white;
-            border: none;
+            background: var(--ivory);
+            border: 1px solid #D6CBB5;
             border-radius: 20px;
             padding: 40px 25px;
             text-align: center;
             height: 100%;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+            box-shadow: 0 5px 20px rgba(60, 30, 20, 0.07);
             transition: 0.3s;
         }
 
         .menu-card:hover {
             transform: translateY(-7px);
-            box-shadow: 0 10px 28px rgba(80,50,150,0.16);
+            box-shadow: 0 10px 28px rgba(80, 30, 30, 0.16);
         }
 
         .menu-icon {
@@ -59,73 +74,134 @@
         .menu-card h3 {
             font-weight: 600;
             margin-bottom: 15px;
+            color: var(--text);
         }
 
         .menu-card p {
-            color: #777;
+            color: #74665C;
             min-height: 45px;
         }
 
         .main-btn {
-            background: #4933a5;
+            background: var(--maroon);
             color: white;
-            border: none;
+            border: 1px solid var(--gold);
             padding: 12px 25px;
             border-radius: 9px;
         }
 
         .main-btn:hover {
-            background: #34227e;
-            color: white;
+            background: var(--maroon-dark);
+            color: var(--gold);
+            border-color: var(--gold);
         }
 
         .page-card {
-            background: white;
-            border: none;
+            background: var(--ivory);
+            border: 1px solid #DED3BD;
             border-radius: 16px;
             padding: 25px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+            box-shadow: 0 5px 20px rgba(60, 30, 20, 0.06);
         }
 
         .page-heading {
-            color: #4933a5;
+            color: var(--maroon);
             font-weight: bold;
         }
 
         .form-label {
             font-weight: 600;
+            color: var(--maroon);
         }
 
-        .form-control, .form-select {
+        .form-control,
+        .form-select {
             padding: 10px;
+            background-color: #FFFEFA;
+            border: 1px solid #D8C9B1;
+            border-radius: 8px;
         }
 
-        .table thead {
-            background: #4933a5;
-            color: white;
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 0.2rem rgba(216, 183, 122, 0.25);
+        }
+
+        .table {
+            color: var(--text);
         }
 
         .table thead th {
-            background: #4933a5;
+            background: var(--maroon);
             color: white;
             white-space: nowrap;
         }
 
+        .table tbody tr:hover {
+            background-color: #F5EBDC;
+        }
+
         .back-btn {
-            background: #6c757d;
+            background: var(--maroon);
             color: white;
-            border: none;
+            border: 1px solid var(--gold);
             border-radius: 8px;
             padding: 9px 18px;
         }
 
         .back-btn:hover {
-            background: #555e66;
+            background: var(--maroon-dark);
+            color: var(--gold);
+        }
+
+        .btn-success {
+            background: var(--maroon);
+            border-color: var(--maroon);
             color: white;
+        }
+
+        .btn-success:hover {
+            background: var(--maroon-dark);
+            border-color: var(--maroon-dark);
+            color: var(--gold);
         }
 
         .hidden-page {
             display: none;
+        }
+
+        .status-badge {
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .status-confirmed {
+            background: #D9EBD8;
+            color: #24652C;
+        }
+
+        .status-pending {
+            background: #FFF0C7;
+            color: #856404;
+        }
+
+        .status-cancelled {
+            background: #F5D6D6;
+            color: #8B1E1E;
+        }
+
+        .btn-danger {
+            background: #C62828;
+            border-color: #C62828;
+        }
+
+        .btn-danger:hover {
+            background: #9E1B1B;
+            border-color: #9E1B1B;
         }
 
         @media(max-width: 576px) {
@@ -149,13 +225,20 @@
     <section id="homePage">
 
         <div class="hero">
+
             <h1>Marriage Hall Management System</h1>
-            <p>Efficiently manage marriage hall bookings, customers and booking records.</p>
+
+            <p>
+                Efficiently manage marriage hall bookings,
+                customers and booking records.
+            </p>
+
         </div>
 
         <div class="row mt-5 g-4">
 
             <div class="col-md-6">
+
                 <div class="menu-card">
 
                     <div class="menu-icon">📅</div>
@@ -173,9 +256,11 @@
                     </button>
 
                 </div>
+
             </div>
 
             <div class="col-md-6">
+
                 <div class="menu-card">
 
                     <div class="menu-icon">📊</div>
@@ -193,6 +278,7 @@
                     </button>
 
                 </div>
+
             </div>
 
         </div>
@@ -200,7 +286,7 @@
     </section>
 
 
-    <!-- ADD HALL BOOKING PAGE -->
+    <!-- BOOKING PAGE -->
 
     <section id="bookingPage" class="hidden-page">
 
@@ -216,7 +302,9 @@
 
         <div class="page-card">
 
-            <h4 id="formTitle" class="mb-4">Booking Details</h4>
+            <h4 id="formTitle" class="mb-4">
+                Booking Details
+            </h4>
 
             <div id="bookingMessage"></div>
 
@@ -242,7 +330,6 @@
 
                     </div>
 
-
                     <div class="col-md-6 mb-3">
 
                         <label class="form-label">Hall Name</label>
@@ -250,30 +337,20 @@
                         <select id="hallName" class="form-select" required>
 
                             <option value="">Select Marriage Hall</option>
-
                             <option value="Royal Palace">Royal Palace</option>
-
                             <option value="Grand Palace">Grand Palace</option>
-
                             <option value="City Convention Hall">City Convention Hall</option>
-
                             <option value="Royal Garden Hall">Royal Garden Hall</option>
-                             <option value="Zara Convention Hall">Zara Convention Hall</option>
-
-                             <option value="T M Pai">T M Pai</option>
-
-                              <option value="Ocean Pearls">Ocean Pearls</option>
-
-                              <option value="Indiana Hall">Indiana Hall</option>
-
-                              <option value="Shadhi Mahal">Shadhi Mahal</option>
-
-                               <option value="Milagris Hall">Milagris Hall</option>
+                            <option value="Zara Convention Hall">Zara Convention Hall</option>
+                            <option value="T M Pai">T M Pai</option>
+                            <option value="Ocean Pearls">Ocean Pearls</option>
+                            <option value="Indiana Hall">Indiana Hall</option>
+                            <option value="Shadhi Mahal">Shadhi Mahal</option>
+                            <option value="Milagris Hall">Milagris Hall</option>
 
                         </select>
 
                     </div>
-
 
                     <div class="col-md-6 mb-3">
 
@@ -284,8 +361,11 @@
                             class="form-control"
                             required>
 
-                    </div>
+                        <small class="text-muted">
+                            Select a future date only.
+                        </small>
 
+                    </div>
 
                     <div class="col-md-6 mb-3">
 
@@ -305,7 +385,6 @@
 
                     </div>
 
-
                     <div class="col-md-6 mb-3">
 
                         <label class="form-label">Rent Amount</label>
@@ -320,19 +399,14 @@
 
                     </div>
 
-
                     <div class="col-md-6 mb-3">
 
                         <label class="form-label">Booking Status</label>
 
-                        <select id="bookingStatus"
-                            class="form-select"
-                            required>
+                        <select id="bookingStatus" class="form-select" required>
 
                             <option value="CONFIRMED">CONFIRMED</option>
-
                             <option value="PENDING">PENDING</option>
-
                             <option value="CANCELLED">CANCELLED</option>
 
                         </select>
@@ -341,21 +415,14 @@
 
                 </div>
 
-
-                <button type="submit"
-                    id="saveButton"
-                    class="btn main-btn">
-
+                <button type="submit" id="saveButton" class="btn main-btn">
                     Save Booking
-
                 </button>
 
                 <button type="button"
                     class="btn btn-secondary ms-2"
                     onclick="resetForm()">
-
                     Clear Form
-
                 </button>
 
             </form>
@@ -365,7 +432,7 @@
     </section>
 
 
-    <!-- BOOKING REPORTS PAGE -->
+    <!-- REPORTS PAGE -->
 
     <section id="reportsPage" class="hidden-page">
 
@@ -379,9 +446,7 @@
 
         </div>
 
-
         <div id="reportMessage"></div>
-
 
         <!-- DATE REPORT -->
 
@@ -415,9 +480,7 @@
 
                     <button class="btn main-btn w-100"
                         onclick="dateReport()">
-
                         Search by Date
-
                     </button>
 
                 </div>
@@ -451,13 +514,10 @@
 
                     <button class="btn main-btn w-100"
                         onclick="capacityReport()">
-
                         Search
-
                     </button>
 
                 </div>
-
 
                 <div class="col-md-4 mb-3">
 
@@ -466,11 +526,8 @@
                     <select id="reportStatus" class="form-select">
 
                         <option value="">Select Status</option>
-
                         <option value="CONFIRMED">CONFIRMED</option>
-
                         <option value="PENDING">PENDING</option>
-
                         <option value="CANCELLED">CANCELLED</option>
 
                     </select>
@@ -481,9 +538,7 @@
 
                     <button class="btn main-btn w-100"
                         onclick="statusReport()">
-
                         Search
-
                     </button>
 
                 </div>
@@ -503,9 +558,7 @@
 
                 <button class="btn btn-success"
                     onclick="loadBookings()">
-
                     View All Bookings
-
                 </button>
 
             </div>
@@ -515,6 +568,7 @@
                 <table class="table table-bordered table-striped align-middle">
 
                     <thead>
+
                         <tr>
                             <th>Booking ID</th>
                             <th>Customer Name</th>
@@ -525,6 +579,7 @@
                             <th>Status</th>
                             <th>Actions</th>
                         </tr>
+
                     </thead>
 
                     <tbody id="bookingTable">
@@ -560,9 +615,7 @@ let editingId = null;
 function showPage(pageId) {
 
     document.getElementById("homePage").style.display = "none";
-
     document.getElementById("bookingPage").style.display = "none";
-
     document.getElementById("reportsPage").style.display = "none";
 
     document.getElementById(pageId).style.display = "block";
@@ -571,29 +624,23 @@ function showPage(pageId) {
 
 }
 
-
 function goHome() {
 
     showPage("homePage");
-
     resetForm();
 
 }
-
 
 function openBookingPage() {
 
     resetForm();
-
     showPage("bookingPage");
 
 }
 
-
 function openReportsPage() {
 
     showPage("reportsPage");
-
     loadBookings();
 
 }
@@ -606,15 +653,12 @@ function getTodayDate() {
     const today = new Date();
 
     const year = today.getFullYear();
-
     const month = String(today.getMonth() + 1).padStart(2, "0");
-
     const day = String(today.getDate()).padStart(2, "0");
 
     return `${year}-${month}-${day}`;
 
 }
-
 
 document.getElementById("eventDate").min = getTodayDate();
 
@@ -624,11 +668,11 @@ document.getElementById("eventDate").min = getTodayDate();
 function showMessage(message, type, target = "bookingMessage") {
 
     document.getElementById(target).innerHTML =
-
-        `<div class="alert alert-${type}">${escapeHTML(message)}</div>`;
+        `<div class="alert alert-${type}">
+            ${escapeHTML(message)}
+        </div>`;
 
 }
-
 
 function escapeHTML(value) {
 
@@ -666,11 +710,11 @@ async function getResponse(response) {
     if (!response.ok) {
 
         throw new Error(
-
-            data.message || data.detail || data.error ||
-
-            text || "Request failed. Please try again."
-
+            data.message ||
+            data.detail ||
+            data.error ||
+            text ||
+            "Request failed. Please try again."
         );
 
     }
@@ -691,8 +735,11 @@ function displayBookings(data) {
     if (!Array.isArray(data) || data.length === 0) {
 
         table.innerHTML =
-
-            '<tr><td colspan="8" class="text-center">No bookings found</td></tr>';
+            `<tr>
+                <td colspan="8" class="text-center">
+                    No bookings found.
+                </td>
+            </tr>`;
 
         return;
 
@@ -704,9 +751,17 @@ function displayBookings(data) {
 
         const status = booking.bookingStatus || "";
 
-        const cancelled = status.toUpperCase() === "CANCELLED";
-
         const row = document.createElement("tr");
+
+        let statusClass = "status-pending";
+
+        if (status.toUpperCase() === "CONFIRMED") {
+            statusClass = "status-confirmed";
+        }
+
+        if (status.toUpperCase() === "CANCELLED") {
+            statusClass = "status-cancelled";
+        }
 
         row.innerHTML = `
 
@@ -722,24 +777,22 @@ function displayBookings(data) {
 
             <td>${escapeHTML(booking.rentAmount)}</td>
 
-            <td>${escapeHTML(status)}</td>
+            <td>
+                <span class="status-badge ${statusClass}">
+                    ${escapeHTML(status)}
+                </span>
+            </td>
 
             <td>
 
                 <button class="btn btn-warning btn-sm mb-1"
-                    onclick="editBooking(${Number(id)})"
-                    ${cancelled ? "disabled" : ""}>
-
+                    onclick="editBooking(${Number(id)})">
                     Edit
-
                 </button>
 
                 <button class="btn btn-danger btn-sm mb-1"
-                    onclick="cancelBooking(${Number(id)})"
-                    ${cancelled ? "disabled" : ""}>
-
-                    Cancel
-
+                    onclick="deleteBooking(${Number(id)})">
+                    Delete
                 </button>
 
             </td>
@@ -777,18 +830,22 @@ async function loadBookings() {
 // ADD AND UPDATE BOOKING
 
 document.getElementById("bookingForm")
-
 .addEventListener("submit", async function(event) {
 
     event.preventDefault();
 
-    const customerName = document.getElementById("customerName").value.trim();
+    const customerName =
+        document.getElementById("customerName").value.trim();
 
-    const selectedDate = document.getElementById("eventDate").value;
+    const selectedDate =
+        document.getElementById("eventDate").value;
 
     if (!/^[A-Za-z ]+$/.test(customerName)) {
 
-        showMessage("Customer name must contain only letters and spaces.", "warning");
+        showMessage(
+            "Customer name must contain only letters and spaces.",
+            "warning"
+        );
 
         return;
 
@@ -797,7 +854,7 @@ document.getElementById("bookingForm")
     if (!selectedDate || selectedDate <= getTodayDate()) {
 
         showMessage(
-            "Event date must be after today. Please select a future date.",
+            "Booking date has already passed or is today. Please select a future date.",
             "warning"
         );
 
@@ -813,9 +870,13 @@ document.getElementById("bookingForm")
 
         eventDate: selectedDate,
 
-        hallCapacity: Number(document.getElementById("hallCapacity").value),
+        hallCapacity: Number(
+            document.getElementById("hallCapacity").value
+        ),
 
-        rentAmount: Number(document.getElementById("rentAmount").value),
+        rentAmount: Number(
+            document.getElementById("rentAmount").value
+        ),
 
         bookingStatus: document.getElementById("bookingStatus").value
 
@@ -823,23 +884,34 @@ document.getElementById("bookingForm")
 
     if (!booking.hallName) {
 
-        showMessage("Please select a marriage hall.", "warning");
+        showMessage(
+            "Please select a marriage hall.",
+            "warning"
+        );
 
         return;
 
     }
 
-    if (!Number.isInteger(booking.hallCapacity) || booking.hallCapacity <= 50) {
+    if (!Number.isInteger(booking.hallCapacity) ||
+        booking.hallCapacity <= 50) {
 
-        showMessage("Hall capacity must be an integer greater than 50.", "warning");
+        showMessage(
+            "Hall capacity must be an integer greater than 50.",
+            "warning"
+        );
 
         return;
 
     }
 
-    if (!Number.isFinite(booking.rentAmount) || booking.rentAmount <= 0) {
+    if (!Number.isFinite(booking.rentAmount) ||
+        booking.rentAmount <= 0) {
 
-        showMessage("Rent amount must be greater than zero.", "warning");
+        showMessage(
+            "Rent amount must be greater than zero.",
+            "warning"
+        );
 
         return;
 
@@ -848,21 +920,19 @@ document.getElementById("bookingForm")
     try {
 
         const url = editingId
-
             ? `${API}/${editingId}`
-
             : API;
 
-        const method = editingId ? "PUT" : "POST";
+        const method = editingId
+            ? "PUT"
+            : "POST";
 
         const response = await fetch(url, {
 
             method: method,
 
             headers: {
-
                 "Content-Type": "application/json"
-
             },
 
             body: JSON.stringify(booking)
@@ -872,15 +942,10 @@ document.getElementById("bookingForm")
         await getResponse(response);
 
         showMessage(
-
             editingId
-
                 ? "Booking updated successfully!"
-
                 : "Booking saved successfully!",
-
             "success"
-
         );
 
         resetForm();
@@ -904,6 +969,18 @@ async function editBooking(id) {
 
         const booking = await getResponse(response);
 
+        if (String(booking.bookingStatus).toUpperCase() === "CANCELLED") {
+
+            showMessage(
+                "Cancelled bookings cannot be edited.",
+                "warning",
+                "reportMessage"
+            );
+
+            return;
+
+        }
+
         editingId = id;
 
         document.getElementById("customerName").value =
@@ -920,7 +997,6 @@ async function editBooking(id) {
             const option = document.createElement("option");
 
             option.value = booking.hallName;
-
             option.textContent = booking.hallName;
 
             hallSelect.appendChild(option);
@@ -949,7 +1025,10 @@ async function editBooking(id) {
 
         showPage("bookingPage");
 
-        showMessage("Editing booking ID: " + id, "info");
+        showMessage(
+            "Editing booking ID: " + id,
+            "info"
+        );
 
     } catch (error) {
 
@@ -960,33 +1039,44 @@ async function editBooking(id) {
 }
 
 
-// CANCEL BOOKING
+// DELETE BOOKING
 
-async function cancelBooking(id) {
+async function deleteBooking(id) {
 
-    if (!confirm("Are you sure you want to cancel this booking?")) {
+    const confirmDelete = confirm(
+        "Are you sure you want to permanently delete booking ID " +
+        id + "?"
+    );
 
+    if (!confirmDelete) {
         return;
-
     }
 
     try {
 
-        const response = await fetch(`${API}/${id}/cancel`, {
+        const response = await fetch(`${API}/${id}`, {
 
-            method: "PUT"
+            method: "DELETE"
 
         });
 
         await getResponse(response);
 
-        showMessage("Booking cancelled successfully!", "success", "reportMessage");
+        showMessage(
+            "Booking deleted successfully!",
+            "success",
+            "reportMessage"
+        );
 
-        loadBookings();
+        await loadBookings();
 
     } catch (error) {
 
-        showMessage(error.message, "danger", "reportMessage");
+        showMessage(
+            error.message,
+            "danger",
+            "reportMessage"
+        );
 
     }
 
@@ -1007,7 +1097,8 @@ function resetForm() {
     document.getElementById("saveButton").innerText =
         "Save Booking";
 
-    document.getElementById("eventDate").min = getTodayDate();
+    document.getElementById("eventDate").min =
+        getTodayDate();
 
 }
 
@@ -1022,7 +1113,11 @@ async function dateReport() {
 
     if (!start || !end) {
 
-        showMessage("Please select both start date and end date.", "warning", "reportMessage");
+        showMessage(
+            "Please select both start date and end date.",
+            "warning",
+            "reportMessage"
+        );
 
         return;
 
@@ -1030,7 +1125,11 @@ async function dateReport() {
 
     if (end < start) {
 
-        showMessage("End date cannot be before start date.", "warning", "reportMessage");
+        showMessage(
+            "End date cannot be before start date.",
+            "warning",
+            "reportMessage"
+        );
 
         return;
 
@@ -1039,7 +1138,6 @@ async function dateReport() {
     const params = new URLSearchParams({
 
         start: start,
-
         end: end
 
     });
@@ -1047,20 +1145,26 @@ async function dateReport() {
     try {
 
         const response = await fetch(
-
             `${API}/report/date?${params.toString()}`
-
         );
 
         const data = await getResponse(response);
 
         displayBookings(data);
 
-        showMessage("Date range report generated.", "success", "reportMessage");
+        showMessage(
+            "Date range report generated successfully.",
+            "success",
+            "reportMessage"
+        );
 
     } catch (error) {
 
-        showMessage(error.message, "danger", "reportMessage");
+        showMessage(
+            error.message,
+            "danger",
+            "reportMessage"
+        );
 
     }
 
@@ -1094,20 +1198,26 @@ async function capacityReport() {
     try {
 
         const response = await fetch(
-
             `${API}/report/capacity?${params.toString()}`
-
         );
 
         const data = await getResponse(response);
 
         displayBookings(data);
 
-        showMessage("Minimum capacity report generated.", "success", "reportMessage");
+        showMessage(
+            "Minimum capacity report generated successfully.",
+            "success",
+            "reportMessage"
+        );
 
     } catch (error) {
 
-        showMessage(error.message, "danger", "reportMessage");
+        showMessage(
+            error.message,
+            "danger",
+            "reportMessage"
+        );
 
     }
 
@@ -1122,7 +1232,11 @@ async function statusReport() {
 
     if (!status) {
 
-        showMessage("Please select a booking status.", "warning", "reportMessage");
+        showMessage(
+            "Please select a booking status.",
+            "warning",
+            "reportMessage"
+        );
 
         return;
 
@@ -1137,20 +1251,26 @@ async function statusReport() {
     try {
 
         const response = await fetch(
-
             `${API}/report/status?${params.toString()}`
-
         );
 
         const data = await getResponse(response);
 
         displayBookings(data);
 
-        showMessage("Booking status report generated.", "success", "reportMessage");
+        showMessage(
+            "Booking status report generated successfully.",
+            "success",
+            "reportMessage"
+        );
 
     } catch (error) {
 
-        showMessage(error.message, "danger", "reportMessage");
+        showMessage(
+            error.message,
+            "danger",
+            "reportMessage"
+        );
 
     }
 

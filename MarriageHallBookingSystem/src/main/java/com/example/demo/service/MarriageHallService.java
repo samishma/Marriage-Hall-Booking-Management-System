@@ -16,7 +16,7 @@ public interface MarriageHallService {
 
     HallBookingDTO updateBooking(Integer id, HallBookingDTO dto);
 
-    void cancelBooking(Integer id);
+    void deleteBooking(Integer id);
 
     List<HallBookingDTO> getBookingsBetweenDates(
             LocalDate start, LocalDate end);
