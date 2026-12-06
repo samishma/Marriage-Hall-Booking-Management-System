@@ -220,91 +220,59 @@
 
 <div class="container pb-5">
 
-    <!-- HOME PAGE -->
-
     <section id="homePage">
 
         <div class="hero">
-
             <h1>Marriage Hall Management System</h1>
-
             <p>
                 Efficiently manage marriage hall bookings,
                 customers and booking records.
             </p>
-
         </div>
 
         <div class="row mt-5 g-4">
 
             <div class="col-md-6">
-
                 <div class="menu-card">
-
                     <div class="menu-icon">📅</div>
-
                     <h3>Booking Management</h3>
-
                     <p>
                         Add new bookings, view booking records,
                         update booking details and manage bookings.
                     </p>
-
-                    <button class="btn main-btn mt-2"
-                        onclick="openBookingPage()">
+                    <button class="btn main-btn mt-2" onclick="openBookingPage()">
                         Manage Bookings
                     </button>
-
                 </div>
-
             </div>
 
             <div class="col-md-6">
-
                 <div class="menu-card">
-
                     <div class="menu-icon">📊</div>
-
                     <h3>Booking Reports</h3>
-
                     <p>
                         Generate reports by event date,
                         hall capacity and booking status.
                     </p>
-
-                    <button class="btn main-btn mt-2"
-                        onclick="openReportsPage()">
+                    <button class="btn main-btn mt-2" onclick="openReportsPage()">
                         View Reports
                     </button>
-
                 </div>
-
             </div>
 
         </div>
-
     </section>
-
-
-    <!-- BOOKING PAGE -->
 
     <section id="bookingPage" class="hidden-page">
 
         <div class="d-flex justify-content-between align-items-center mt-4 mb-3 flex-wrap gap-2">
-
             <h3 class="page-heading">Add Hall Booking</h3>
-
-            <button class="back-btn" onclick="goHome()">
-                ← Back to Home
-            </button>
-
+            <button class="back-btn" onclick="goHome()">← Back to Home</button>
         </div>
 
         <div class="page-card">
 
-            <h4 id="formTitle" class="mb-4">
-                Booking Details
-            </h4>
+            <h4 id="formTitle" class="mb-4">Booking Details</h4>
 
             <div id="bookingMessage"></div>
 
@@ -313,7 +281,6 @@
                 <div class="row">
 
                     <div class="col-md-6 mb-3">
-
                         <label class="form-label">Customer Name</label>
 
                         <input type="text"
@@ -321,21 +288,17 @@
                             class="form-control"
                             placeholder="Enter customer name"
                             pattern="[A-Za-z ]+"
-                            oninput="this.value=this.value.replace(/[^A-Za-z ]/g,'')"
                             required>
 
                         <small class="text-muted">
                             Only letters and spaces are allowed.
                         </small>
-
                     </div>
 
                     <div class="col-md-6 mb-3">
-
                         <label class="form-label">Hall Name</label>
 
                         <select id="hallName" class="form-select" required>
-
                             <option value="">Select Marriage Hall</option>
                             <option value="Royal Palace">Royal Palace</option>
                             <option value="Grand Palace">Grand Palace</option>
@@ -347,30 +310,17 @@
                             <option value="Indiana Hall">Indiana Hall</option>
                             <option value="Shadhi Mahal">Shadhi Mahal</option>
                             <option value="Milagris Hall">Milagris Hall</option>
-
                         </select>
-
                     </div>
 
                     <div class="col-md-6 mb-3">
-
                         <label class="form-label">Event Date</label>
-
-                        <input type="date"
-                            id="eventDate"
-                            class="form-control"
-                            required>
-
-                        <small class="text-muted">
-                            Select a future date only.
-                        </small>
-
+                        <input type="date" id="eventDate" class="form-control" required>
+                        <small class="text-muted">Select a future date only.</small>
                     </div>
 
                     <div class="col-md-6 mb-3">
-
                         <label class="form-label">Hall Capacity</label>
-
                         <input type="number"
                             id="hallCapacity"
                             class="form-control"
@@ -378,17 +328,11 @@
                             min="51"
                             step="1"
                             required>
-
-                        <small class="text-muted">
-                            Capacity must be greater than 50.
-                        </small>
-
+                        <small class="text-muted">Capacity must be greater than 50.</small>
                     </div>
 
                     <div class="col-md-6 mb-3">
-
                         <label class="form-label">Rent Amount</label>
-
                         <input type="number"
                             id="rentAmount"
                             class="form-control"
@@ -396,21 +340,15 @@
                             min="0.01"
                             step="0.01"
                             required>
-
                     </div>
 
                     <div class="col-md-6 mb-3">
-
                         <label class="form-label">Booking Status</label>
-
                         <select id="bookingStatus" class="form-select" required>
-
                             <option value="CONFIRMED">CONFIRMED</option>
                             <option value="PENDING">PENDING</option>
                             <option value="CANCELLED">CANCELLED</option>
-
                         </select>
-
                     </div>
 
                 </div>
@@ -419,36 +357,22 @@
                     Save Booking
                 </button>
 
-                <button type="button"
-                    class="btn btn-secondary ms-2"
-                    onclick="resetForm()">
+                <button type="button" class="btn btn-secondary ms-2" onclick="resetForm()">
                     Clear Form
                 </button>
 
             </form>
-
         </div>
-
     </section>
-
-
-    <!-- REPORTS PAGE -->
 
     <section id="reportsPage" class="hidden-page">
 
         <div class="d-flex justify-content-between align-items-center mt-4 mb-3 flex-wrap gap-2">
-
             <h3 class="page-heading">Booking Reports</h3>
-
-            <button class="back-btn" onclick="goHome()">
-                ← Back to Home
-            </button>
-
+            <button class="back-btn" onclick="goHome()">← Back to Home</button>
         </div>
 
         <div id="reportMessage"></div>
-
-        <!-- DATE REPORT -->
 
         <div class="page-card mb-4">
 
@@ -457,40 +381,23 @@
             <div class="row">
 
                 <div class="col-md-4 mb-3">
-
                     <label class="form-label">Start Date</label>
-
-                    <input type="date"
-                        id="startDate"
-                        class="form-control">
-
+                    <input type="date" id="startDate" class="form-control">
                 </div>
 
                 <div class="col-md-4 mb-3">
-
                     <label class="form-label">End Date</label>
-
-                    <input type="date"
-                        id="endDate"
-                        class="form-control">
-
+                    <input type="date" id="endDate" class="form-control">
                 </div>
 
                 <div class="col-md-4 mb-3 d-flex align-items-end">
-
-                    <button class="btn main-btn w-100"
-                        onclick="dateReport()">
+                    <button class="btn main-btn w-100" onclick="dateReport()">
                         Search by Date
                     </button>
-
                 </div>
 
             </div>
-
         </div>
-
-
-        <!-- CAPACITY AND STATUS REPORT -->
 
         <div class="page-card mb-4">
 
@@ -499,76 +406,52 @@
             <div class="row">
 
                 <div class="col-md-4 mb-3">
-
                     <label class="form-label">Minimum Capacity</label>
-
                     <input type="number"
                         id="minCapacity"
                         class="form-control"
                         min="51"
                         placeholder="Enter minimum capacity">
-
                 </div>
 
                 <div class="col-md-2 mb-3 d-flex align-items-end">
-
-                    <button class="btn main-btn w-100"
-                        onclick="capacityReport()">
+                    <button class="btn main-btn w-100" onclick="capacityReport()">
                         Search
                     </button>
-
                 </div>
 
                 <div class="col-md-4 mb-3">
-
                     <label class="form-label">Booking Status</label>
-
                     <select id="reportStatus" class="form-select">
-
                         <option value="">Select Status</option>
                         <option value="CONFIRMED">CONFIRMED</option>
                         <option value="PENDING">PENDING</option>
                         <option value="CANCELLED">CANCELLED</option>
-
                     </select>
-
                 </div>
 
                 <div class="col-md-2 mb-3 d-flex align-items-end">
-
-                    <button class="btn main-btn w-100"
-                        onclick="statusReport()">
+                    <button class="btn main-btn w-100" onclick="statusReport()">
                         Search
                     </button>
-
                 </div>
 
             </div>
-
         </div>
-
-
-        <!-- BOOKING TABLE -->
 
         <div class="page-card">
 
             <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
-
                 <h5>Hall Booking Records</h5>
-
-                <button class="btn btn-success"
-                    onclick="loadBookings()">
+                <button class="btn btn-success" onclick="loadBookings()">
                     View All Bookings
                 </button>
-
             </div>
 
             <div class="table-responsive">
-
                 <table class="table table-bordered table-striped align-middle">
 
                     <thead>
-
                         <tr>
                             <th>Booking ID</th>
                             <th>Customer Name</th>
@@ -579,35 +462,35 @@
                             <th>Status</th>
                             <th>Actions</th>
                         </tr>
-
                     </thead>
 
                     <tbody id="bookingTable">
-
                         <tr>
                             <td colspan="8" class="text-center">
                                 Click View All Bookings to display records.
                             </td>
                         </tr>
-
                     </tbody>
 
                 </table>
-
             </div>
-
         </div>
-
     </section>
 
 </div>
-
 
 <script>
 
 const API = "/api/bookings";
 
 let editingId = null;
+
+
+// CUSTOMER NAME VALIDATION USING EVENT LISTENER
+
+document.getElementById("customerName").addEventListener("input", function() {
+    this.value = this.value.replace(/[^A-Za-z ]/g, "");
+});
 
 
 // PAGE NAVIGATION
@@ -621,28 +504,21 @@ function showPage(pageId) {
     document.getElementById(pageId).style.display = "block";
 
     window.scrollTo(0, 0);
-
 }
 
 function goHome() {
-
     showPage("homePage");
     resetForm();
-
 }
 
 function openBookingPage() {
-
     resetForm();
     showPage("bookingPage");
-
 }
 
 function openReportsPage() {
-
     showPage("reportsPage");
     loadBookings();
-
 }
 
 
@@ -657,7 +533,6 @@ function getTodayDate() {
     const day = String(today.getDate()).padStart(2, "0");
 
     return `${year}-${month}-${day}`;
-
 }
 
 document.getElementById("eventDate").min = getTodayDate();
@@ -671,7 +546,6 @@ function showMessage(message, type, target = "bookingMessage") {
         `<div class="alert alert-${type}">
             ${escapeHTML(message)}
         </div>`;
-
 }
 
 function escapeHTML(value) {
@@ -685,7 +559,6 @@ function escapeHTML(value) {
         "'": "&#39;"
 
     })[character]);
-
 }
 
 
@@ -698,13 +571,9 @@ async function getResponse(response) {
     let data = {};
 
     try {
-
         data = text ? JSON.parse(text) : {};
-
     } catch {
-
         data = { message: text };
-
     }
 
     if (!response.ok) {
@@ -716,11 +585,9 @@ async function getResponse(response) {
             text ||
             "Request failed. Please try again."
         );
-
     }
 
     return data;
-
 }
 
 
@@ -742,13 +609,11 @@ function displayBookings(data) {
             </tr>`;
 
         return;
-
     }
 
     data.forEach(booking => {
 
         const id = booking.bookingID ?? booking.bookingId;
-
         const status = booking.bookingStatus || "";
 
         const row = document.createElement("tr");
@@ -766,15 +631,10 @@ function displayBookings(data) {
         row.innerHTML = `
 
             <td>${escapeHTML(id)}</td>
-
             <td>${escapeHTML(booking.customerName)}</td>
-
             <td>${escapeHTML(booking.hallName)}</td>
-
             <td>${escapeHTML(booking.eventDate)}</td>
-
             <td>${escapeHTML(booking.hallCapacity)}</td>
-
             <td>${escapeHTML(booking.rentAmount)}</td>
 
             <td>
@@ -784,7 +644,6 @@ function displayBookings(data) {
             </td>
 
             <td>
-
                 <button class="btn btn-warning btn-sm mb-1"
                     onclick="editBooking(${Number(id)})">
                     Edit
@@ -794,15 +653,12 @@ function displayBookings(data) {
                     onclick="deleteBooking(${Number(id)})">
                     Delete
                 </button>
-
             </td>
 
         `;
 
         table.appendChild(row);
-
     });
-
 }
 
 
@@ -813,7 +669,6 @@ async function loadBookings() {
     try {
 
         const response = await fetch(API);
-
         const data = await getResponse(response);
 
         displayBookings(data);
@@ -821,9 +676,7 @@ async function loadBookings() {
     } catch (error) {
 
         showMessage(error.message, "danger", "reportMessage");
-
     }
-
 }
 
 
@@ -848,7 +701,6 @@ document.getElementById("bookingForm")
         );
 
         return;
-
     }
 
     if (!selectedDate || selectedDate <= getTodayDate()) {
@@ -859,7 +711,6 @@ document.getElementById("bookingForm")
         );
 
         return;
-
     }
 
     const booking = {
@@ -890,7 +741,6 @@ document.getElementById("bookingForm")
         );
 
         return;
-
     }
 
     if (!Number.isInteger(booking.hallCapacity) ||
@@ -902,7 +752,6 @@ document.getElementById("bookingForm")
         );
 
         return;
-
     }
 
     if (!Number.isFinite(booking.rentAmount) ||
@@ -914,7 +763,6 @@ document.getElementById("bookingForm")
         );
 
         return;
-
     }
 
     try {
@@ -953,7 +801,6 @@ document.getElementById("bookingForm")
     } catch (error) {
 
         showMessage(error.message, "danger");
-
     }
 
 });
@@ -966,7 +813,6 @@ async function editBooking(id) {
     try {
 
         const response = await fetch(`${API}/${id}`);
-
         const booking = await getResponse(response);
 
         if (String(booking.bookingStatus).toUpperCase() === "CANCELLED") {
@@ -978,7 +824,6 @@ async function editBooking(id) {
             );
 
             return;
-
         }
 
         editingId = id;
@@ -1000,7 +845,6 @@ async function editBooking(id) {
             option.textContent = booking.hallName;
 
             hallSelect.appendChild(option);
-
         }
 
         hallSelect.value = booking.hallName;
@@ -1033,9 +877,7 @@ async function editBooking(id) {
     } catch (error) {
 
         showMessage(error.message, "danger", "reportMessage");
-
     }
-
 }
 
 
@@ -1055,9 +897,7 @@ async function deleteBooking(id) {
     try {
 
         const response = await fetch(`${API}/${id}`, {
-
             method: "DELETE"
-
         });
 
         await getResponse(response);
@@ -1077,9 +917,7 @@ async function deleteBooking(id) {
             "danger",
             "reportMessage"
         );
-
     }
-
 }
 
 
@@ -1099,7 +937,6 @@ function resetForm() {
 
     document.getElementById("eventDate").min =
         getTodayDate();
-
 }
 
 
@@ -1108,7 +945,6 @@ function resetForm() {
 async function dateReport() {
 
     const start = document.getElementById("startDate").value;
-
     const end = document.getElementById("endDate").value;
 
     if (!start || !end) {
@@ -1120,7 +956,6 @@ async function dateReport() {
         );
 
         return;
-
     }
 
     if (end < start) {
@@ -1132,14 +967,11 @@ async function dateReport() {
         );
 
         return;
-
     }
 
     const params = new URLSearchParams({
-
         start: start,
         end: end
-
     });
 
     try {
@@ -1165,9 +997,7 @@ async function dateReport() {
             "danger",
             "reportMessage"
         );
-
     }
-
 }
 
 
@@ -1186,13 +1016,10 @@ async function capacityReport() {
         );
 
         return;
-
     }
 
     const params = new URLSearchParams({
-
         minCapacity: capacity
-
     });
 
     try {
@@ -1218,9 +1045,7 @@ async function capacityReport() {
             "danger",
             "reportMessage"
         );
-
     }
-
 }
 
 
@@ -1239,13 +1064,10 @@ async function statusReport() {
         );
 
         return;
-
     }
 
     const params = new URLSearchParams({
-
         status: status
-
     });
 
     try {
@@ -1271,9 +1093,7 @@ async function statusReport() {
             "danger",
             "reportMessage"
         );
-
     }
-
 }
 
 </script>
