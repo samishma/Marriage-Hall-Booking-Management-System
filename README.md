@@ -1,12 +1,193 @@
-Output:
-1.Add Hall Booking
-<img width="1888" height="1074" alt="Screenshot 2026-11-29 230102" src="https://github.com/user-attachments/assets/bff64b24-06a3-4cdc-b843-7986c2927cbd" />
-2.Hall Booking Records
-<img width="1895" height="888" alt="Screenshot 2026-11-29 230227" src="https://github.com/user-attachments/assets/c2234c3b-88af-4e6e-ac2b-c5e72310e21c" />
-3.Booking Reports
-<img width="1713" height="1001" alt="Screenshot 2026-11-29 230340" src="https://github.com/user-attachments/assets/310d2218-be85-42fa-870d-6c9abd7b4ed0" />
-4.Edit Hall Booking
-<img width="1892" height="1083" alt="Screenshot 2026-11-29 230421" src="https://github.com/user-attachments/assets/f756b30f-e528-4f55-8ea9-7b92176a7ef3" />
-5. validation 
-<img width="1890" height="1088" alt="Screenshot 2026-11-29 230519" src="https://github.com/user-attachments/assets/1ce0a8a9-e3c7-46a3-818c-00f9012f16d2" />
-<img width="1887" height="1020" alt="Screenshot 2026-11-29 230608" src="https://github.com/user-attachments/assets/3904739d-f1d9-46f5-a78d-7500c74d0413" />
+# Marriage Hall Booking Management System
+
+## 1. Project Overview
+
+The Marriage Hall Booking Management System is a web-based application developed to simplify and manage marriage hall booking operations. It allows users to add, view, update, and delete booking records while maintaining accurate booking information.
+
+The system helps prevent duplicate hall bookings, validates booking details, and provides an organized interface for managing marriage hall reservations.
+
+## 2. Key Features
+
+- Add new marriage hall bookings.
+- View all available booking records.
+- Search and retrieve booking details using Booking ID.
+- Update existing booking information.
+- Permanently delete booking records.
+- Validate customer name and hall name.
+- Prevent booking dates from being in the past.
+- Ensure hall capacity is greater than 50.
+- Validate that rent amount is greater than zero.
+- Prevent duplicate bookings for the same hall and event date, except when an existing booking is cancelled.
+- Manage booking status.
+- View booking information through reports and filters.
+- User-friendly frontend interface.
+
+## 3. Technologies Used
+
+| Component | Technology |
+|---|---|
+| Frontend | HTML, CSS, JavaScript |
+| UI Framework | Bootstrap 5 |
+| Backend | Java 21 |
+| Framework | Spring Boot |
+| Database | TiDB Cloud (MySQL Compatible) |
+| ORM | Spring Data JPA, Hibernate |
+| API | RESTful APIs |
+| IDE | Eclipse / Spring Tools |
+| Version Control | Git and GitHub |
+| Deployment | Render |
+
+## 4. Project Architecture
+
+The application follows a layered architecture:
+
+- **Controller Layer:** Handles incoming HTTP requests and REST API operations.
+- **Service Layer:** Contains business logic and booking validation.
+- **Repository Layer:** Communicates with the database using Spring Data JPA.
+- **Entity Layer:** Represents the marriage hall booking database table.
+- **DTO Layer:** Handles booking data transfer and validation.
+- **Frontend Layer:** Provides the user interface using HTML, CSS, JavaScript, and Bootstrap.
+
+## 5. Database Configuration
+
+The application uses TiDB Cloud, which is compatible with MySQL.
+
+### Database Setup
+
+1. Create a TiDB Cloud database.
+2. Obtain the database host, port, database name, username, and password.
+3. Configure the required environment variables.
+4. Ensure the MySQL JDBC driver is included in the project dependencies.
+
+### Environment Variables
+
+Configure the following variables in your environment:
+
+| Variable | Description |
+|---|---|
+| DB_HOST | TiDB database hostname |
+| DB_PORT | Database port (4000) |
+| DB_NAME | Database name |
+| DB_USER | Database username |
+| DB_PASSWORD | Database password |
+
+### Application Properties
+
+The application uses environment variables for database connectivity:
+
+```properties
+spring.application.name=MarriageHallBookingSystem
+
+spring.datasource.url=jdbc:mysql://${DB_HOST}:${DB_PORT:4000}/${DB_NAME:test}?sslMode=VERIFY_IDENTITY
+spring.datasource.username=${DB_USER}
+spring.datasource.password=${DB_PASSWORD}
+
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.format_sql=true
+
+server.port=${PORT:8080}
+```
+
+**Note:** Never upload actual database passwords or other sensitive credentials to GitHub.
+
+## 6. How to Run the Project Locally
+
+### Prerequisites
+
+- Java Development Kit (JDK) 21
+- Eclipse IDE or Spring Tools
+- Maven
+- TiDB Cloud database
+- Git
+
+### Steps
+
+1. Clone the GitHub repository:
+
+```bash
+git clone https://github.com/samishma/Marriage-Hall-Booking-Management-System.git
+```
+
+2. Open Eclipse.
+3. Select **File → Import → Existing Maven Projects**.
+4. Browse and select the cloned project folder.
+5. Configure the required database environment variables.
+6. Update Maven dependencies.
+7. Run `MarriageHallBookingSystemApplication.java` as a Spring Boot App.
+8. Open the application in your browser using:
+
+```text
+http://localhost:8080
+```
+
+## 7. API Endpoints
+
+Base URL:
+
+```text
+/api/bookings
+```
+
+| HTTP Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/bookings` | Add a new booking |
+| GET | `/api/bookings` | Retrieve all bookings |
+| GET | `/api/bookings/{id}` | Retrieve booking by ID |
+| PUT | `/api/bookings/{id}` | Update an existing booking |
+| DELETE | `/api/bookings/{id}` | Permanently delete a booking |
+
+### Validation Rules
+
+- Customer name cannot be empty.
+- Hall name cannot be empty.
+- Event date must be in the future.
+- Hall capacity must be greater than 50.
+- Rent amount must be greater than zero.
+- Booking status cannot be empty.
+- The same hall cannot be booked twice for the same event date unless the previous booking is cancelled.
+
+## 8. Core System Modules
+
+1. **Booking Management:** Create, view, update, and delete booking records.
+2. **Validation Module:** Validates user inputs and prevents invalid booking information.
+3. **Hall Availability Management:** Prevents conflicting bookings for the same hall and date.
+4. **Database Management:** Stores and retrieves booking details using TiDB Cloud.
+5. **Reports Module:** Displays booking information using available filters and reports.
+
+## 9. Live Demo
+
+**Deployed Application:** https://marriage-hall-booking-management-system.onrender.com/
+
+## 10. Screenshots
+
+
+### Home Page
+
+<img width="1897" height="1095" alt="Screenshot 2026-12-03 232042" src="https://github.com/user-attachments/assets/d1998b5f-2f11-4062-81db-53b625c93cdf" />
+
+
+
+### Add Booking
+
+![Add Booking](screenshots/add-booking.png)
+
+### Booking Records
+
+![Booking Records](screenshots/booking-records.png)
+
+### Update Booking
+
+![Update Booking](screenshots/update-booking.png)
+
+### Booking Reports
+
+![Booking Reports](screenshots/booking-reports.png)
+
+## 11. Author Details
+
+**Name:** [Enter Your Full Name]  
+**USN / Roll Number:** [Enter Your USN / Roll Number]
+
