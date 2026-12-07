@@ -48,52 +48,7 @@ The application follows a layered architecture:
 - **DTO Layer:** Handles booking data transfer and validation.
 - **Frontend Layer:** Provides the user interface using HTML, CSS, JavaScript, and Bootstrap.
 
-## 5. Database Configuration
-
-The application uses TiDB Cloud, which is compatible with MySQL.
-
-### Database Setup
-
-1. Create a TiDB Cloud database.
-2. Obtain the database host, port, database name, username, and password.
-3. Configure the required environment variables.
-4. Ensure the MySQL JDBC driver is included in the project dependencies.
-
-### Environment Variables
-
-Configure the following variables in your environment:
-
-| Variable | Description |
-|---|---|
-| DB_HOST | TiDB database hostname |
-| DB_PORT | Database port (4000) |
-| DB_NAME | Database name |
-| DB_USER | Database username |
-| DB_PASSWORD | Database password |
-
-### Application Properties
-
-The application uses environment variables for database connectivity:
-
-```properties
-spring.application.name=MarriageHallBookingSystem
-
-spring.datasource.url=jdbc:mysql://${DB_HOST}:${DB_PORT:4000}/${DB_NAME:test}?sslMode=VERIFY_IDENTITY
-spring.datasource.username=${DB_USER}
-spring.datasource.password=${DB_PASSWORD}
-
-spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
-
-spring.jpa.hibernate.ddl-auto=update
-spring.jpa.show-sql=true
-spring.jpa.properties.hibernate.format_sql=true
-
-server.port=${PORT:8080}
-```
-
-**Note:** Never upload actual database passwords or other sensitive credentials to GitHub.
-
-## 6. How to Run the Project Locally
+## 5. How to Run the Project Locally
 
 ### Prerequisites
 
